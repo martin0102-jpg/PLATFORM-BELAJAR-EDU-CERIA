@@ -1,0 +1,33 @@
+/* Edu Ceria v9: perbaikan tampilan HP, header, kontrol suara */
+.hdr{background:linear-gradient(rgba(16,24,84,.82),rgba(16,24,84,.6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.3);gap:6px}
+#who{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.panel{position:relative}
+/* Belajar Dulu */
+.lh{float:none;position:absolute;right:10px;top:6px;height:96px}
+.lh~h2,.lh~.sub{padding-right:92px}
+.lc{width:100%}.lc>div{min-width:0}.lc p,.lc b{overflow-wrap:anywhere}
+/* kontrol suara */
+.buddy .bcol{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.buddy .bb{margin-bottom:0}
+.vctl{display:flex;gap:6px;flex-wrap:wrap}
+.vbtn{background:#fff;color:var(--navy);font-weight:700;font-size:13px;border-radius:99px;padding:6px 12px;box-shadow:0 3px 0 #b9c4ee;white-space:nowrap}
+.vbtn[data-act=vo]{background:linear-gradient(#9dffc4,#2fd078);color:#05452a;box-shadow:0 3px 0 #17995a}
+.vbtn[data-act=vo].off{background:#d9dcec;color:#555a70;box-shadow:0 3px 0 #a3a8c0}
+.vbtn:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:600px){
+ .hero.hero2{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;align-items:end}
+ .hero.hero2 .say{grid-column:1/-1;grid-row:1;margin-bottom:8px}
+ .hero.hero2 img.a{grid-row:2;justify-self:start;height:104px}
+ .hero.hero2 img.b{grid-row:2;justify-self:end;height:104px}
+ .av{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .av>span{grid-column:1/-1}
+ .av button{justify-content:center;padding:4px 8px}.av button img{height:46px}
+ .name{flex-direction:column}.name input{width:100%;min-width:0;flex:none}.name .go{width:100%}
+}
+@media(max-width:520px){
+ .hdr{gap:4px;padding-right:8px}
+ .hdr .chip{padding:7px 10px;font-size:14px}
+ #hs{font-size:0;padding:7px 11px}#hs::before{content:'⭐';font-size:16px}
+ #who{max-width:78px}
+ .lc{padding:10px 12px}.lc b{font-size:18px}.lc p{font-size:16px}
+}

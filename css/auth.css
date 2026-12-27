@@ -1,0 +1,53 @@
+/* Edu Ceria — gaya layar login & ulasan keseluruhan */
+/* Panel form dijauhkan dari navbar: pada layar home, padding atas main
+   hanya --nbh+4px sehingga panel nyaris menempel ke navbar. */
+main#app .auth-panel{ margin-top:22px; }
+@media(max-width:760px){ main#app .auth-panel{ margin-top:14px; } }
+/* Tombol login di navbar baru v14 (#nb). Header lama .hdr selalu disembunyikan
+   v14.css, jadi tombol di sana tidak terlihat — tombol harus di navbar baru. */
+.zn .zn-login{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:999px;background:linear-gradient(#ffcf4a,#ffb81c);color:#14216b;font:700 14px inherit;cursor:pointer;box-shadow:0 3px 0 #b97f00,0 8px 18px rgba(255,184,28,.28);white-space:nowrap;flex:none}
+.zn .zn-login:hover{transform:translateY(-1px)}
+.zn .zn-login:active{transform:translateY(2px);box-shadow:0 1px 0 #b97f00}
+.zn .zn-login:focus-visible{outline:3px solid #ffb81c;outline-offset:2px}
+@media(max-width:760px){.zn .zn-login{height:38px;padding:0 11px;font-size:13px}}
+@media(max-width:360px){.zn .zn-login{font-size:12px;padding:0 9px}}
+.auth-panel{ display:grid; gap:12px; }
+.auth-panel label{ display:grid; gap:6px; font-weight:700; color:var(--navy); }
+.auth-panel input,.auth-panel select{
+  padding:12px 14px; border-radius:12px; border:2px solid #e5e7eb;
+  font:inherit; font-weight:400; background:#fff;
+}
+.auth-panel input:focus,.auth-panel select:focus{ outline:3px solid #bfdbfe; border-color:#93c5fd; }
+#auMsg.ok,#rgMsg.ok,.sub.ok{ color:#15803d; font-weight:700; }
+#auMsg.bad,#rgMsg.bad,.sub.bad{ color:#b91c1c; font-weight:700; }
+/* Ulasan keseluruhan: teks rata kiri-kanan (justify) dan kolom tabel
+   tersebar merata selebar panel. */
+.auth-panel p.sub,.auth-panel li{ text-align:justify; }
+.auth-panel li{ margin-bottom:2px; }
+.rev-table{ width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed; }
+.rev-table th,.rev-table td{ border-bottom:1px solid #e5e7eb; padding:8px 6px; text-align:justify; overflow-wrap:break-word; }
+.rev-table th{ color:var(--navy); }
+.meter{ display:inline-block; width:100%; min-width:64px; height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; vertical-align:middle; }
+.meter i{ display:block; height:100%; background:#22c55e; }
+/* Daftar profil (banyak profil per akun) */
+.prof-card{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 12px; border:2px solid #e5e7eb; border-radius:16px; background:#fff; }
+.prof-card.aktif{ border-color:#ffb81c; background:#fff8e1; }
+.prof-card>img{ width:56px; height:64px; object-fit:contain; flex:none; }
+.prof-info{ display:grid; flex:1 1 140px; min-width:0; }
+.prof-info b{ color:var(--navy); font-size:17px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.prof-info small{ color:#64748b; font-weight:600; }
+.prof-cur{ font-size:11px; font-weight:800; color:#92400e; background:#fde68a; padding:3px 8px; border-radius:999px; }
+.prof-acts{ display:flex; gap:6px; flex-wrap:wrap; }
+.prof-acts button{ padding:8px 11px; font-size:13px; }
+.prof-del{ color:#b91c1c !important; }
+/* Form profil: pilihan karakter */
+.pf-lbl{ font-weight:700; color:var(--navy); }
+.pf-chars{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pf-ch{ display:grid; justify-items:center; gap:4px; padding:10px; border:3px solid #e5e7eb; border-radius:18px; background:#fff; cursor:pointer; font:inherit; }
+.pf-ch img{ height:110px; object-fit:contain; }
+.pf-ch b{ color:var(--navy); }
+.pf-ch.sel{ border-color:#ffb81c; background:#fff8e1; box-shadow:0 4px 0 #ffb81c; }
+.pf-ch:focus-visible{ outline:3px solid #bfdbfe; outline-offset:2px; }
+/* Kartu tingkat yang terkunci (ui2.js) */
+button.wc.lk,button.wc[disabled]{ opacity:.55; filter:grayscale(.45); cursor:not-allowed; }
+button.wc.lk .wc-go{ background:#94a3b8; }

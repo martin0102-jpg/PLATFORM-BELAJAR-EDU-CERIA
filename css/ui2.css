@@ -1,0 +1,26 @@
+/* Edu Ceria v8: Pilih Dunia Belajar */
+.wsel{max-width:760px;margin:0 auto}
+.wsel .hero{margin-bottom:6px}
+.wsec{margin:6px 0 22px}
+.wsh{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(var(--n1),var(--n2));color:#fff;text-shadow:0 2px 0 var(--nd);border:4px solid #fff;border-radius:99px;padding:6px 18px;font-weight:700;font-size:17px;box-shadow:0 5px 0 var(--nd),0 8px 14px rgba(0,0,0,.2);margin:0 0 14px 4px}
+.wgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.wgrid.two{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.wc{position:relative;display:flex;flex-direction:column;border:5px solid #fff;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 8px 0 var(--nd),0 16px 22px rgba(0,0,0,.25);text-align:left;padding:0;transition:transform .18s,box-shadow .18s;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.wc:hover{box-shadow:0 11px 0 var(--nd),0 22px 28px rgba(0,0,0,.3)}
+.wc:active{transform:translateY(6px);box-shadow:0 2px 0 var(--nd)}
+.wc{--sh:126px}.wc.tk{--sh:158px}
+.wc-scene{position:relative;height:var(--sh);overflow:hidden;background:var(--sky)}
+.wc-hill{position:absolute;border-radius:50%;width:150%;height:100px;left:-25%}
+.wc-hill.h1{bottom:-56px;background:var(--h1)}.wc-hill.h2{bottom:-84px;left:-45%;background:var(--h2)}
+.wc-big{position:absolute;left:50%;bottom:8px;translate:-50% 0;font-size:64px;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.3));animation:wsw 4s ease-in-out infinite;transform-origin:50% 100%}
+.wc.tk .wc-big{font-size:82px}
+.wc-s{position:absolute;font-size:28px;animation:flt 2.6s ease-in-out infinite alternate}.wc-s.a{left:9%;top:34%}.wc-s.b{right:11%;top:42%;animation-delay:-1s}
+.wc-sun{position:absolute;right:10px;top:8px;font-size:28px;filter:drop-shadow(0 0 8px rgba(255,235,120,.9))}
+.wc-badge{position:absolute;left:10px;top:10px;background:linear-gradient(var(--n1),var(--n2));color:#fff;font-weight:700;font-size:19px;border:3px solid #fff;border-radius:14px;padding:1px 12px;text-shadow:0 2px 0 var(--nd);box-shadow:0 3px 0 var(--nd)}
+.wc-info{padding:10px 14px 12px;display:flex;flex-direction:column;gap:2px;color:var(--navy)}
+.wc-info b{font-size:19px;line-height:1.15}.wc-info small{font-size:13px;line-height:1.25;color:#4a5680}
+.wc-meter{height:11px;border-radius:99px;background:#e6ebfa;overflow:hidden;margin-top:6px}.wc-meter i{display:block;height:100%;min-width:6px;background:linear-gradient(var(--n1),var(--n2));border-radius:99px}
+.wc-st{font-size:13px;font-weight:600}
+.wc-go{position:absolute;right:12px;top:calc(var(--sh) - 19px);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:15px;border:3px solid #fff;box-shadow:0 4px 0 #14753f;transition:transform .2s}.wc:hover .wc-go{transform:scale(1.15)}
+@media(max-width:520px){.wgrid{grid-template-columns:1fr 1fr;gap:12px}.wgrid.two{grid-template-columns:1fr}.wc{--sh:104px}.wc.tk{--sh:150px}.wc-big{font-size:52px}.wc-info b{font-size:16px}.wc-badge{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.wc{transition:none}}

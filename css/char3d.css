@@ -1,0 +1,10 @@
+/* Edu Ceria v5: karakter 3D di peta */
+.mas{width:116px;height:155px;margin:-144px 0 0 -58px}
+.mas.idle .bd{animation:none}
+.mas .bd canvas.c3{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px rgba(0,0,0,.28));will-change:transform}
+.mas .sh{display:none}
+.mas .tag{top:-6px;z-index:2}
+.mas .bub{top:-62px}
+.mas .acc{display:none}
+.hero img,.fbc,.run,.res .big,.lh,.av button img{image-rendering:auto}
+.hero img{height:128px}

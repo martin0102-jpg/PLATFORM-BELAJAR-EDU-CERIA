@@ -1,0 +1,113 @@
+EDU CERIA v17 — PERBAIKAN BACKEND, DATABASE, MATERI TK, DAN DOKUMENTASI
+========================================================================
+Di atas v16. Perbaikan utama di versi ini:
+
+BACKEND / DATABASE
+1. Endpoint Ulasan Keseluruhan diperbaiki: /api/review sekarang benar-benar
+   mengembalikan ulasan (sebelumnya rewrite Vercel mengarah ke
+   /api/progress?review=1, tetapi kode hanya memeriksa pathname,
+   sehingga yang kembali adalah progres mentah). Deteksi review kini
+   memeriksa pathname ATAU ?review=1, dan server lokal menyusun query
+   review dengan benar (parameter tingkat tidak lagi rusak oleh '?').
+2. Snapshot ulasan_keseluruhan: periode_mulai/periode_akhir kini diisi
+   CURRENT_DATE dan NOT NULL. Sebelumnya keduanya NULL sehingga
+   ON CONFLICT tidak pernah cocok (NULL != NULL di PostgreSQL) dan
+   setiap membuka ulasan membuat baris baru. Ada blok upgrade aman di
+   db/schema.sql untuk database yang sudah terbuat versi lama.
+3. Sinkron progres: jumlah_main kini memakai GREATEST, bukan penjumlahan.
+   Frontend mengirim total kumulatif dan sinkron otomatis berjalan tiap
+   menit; versi lama membuat angka main membengkak. Catatan ulasan_mapel
+   kini hanya ditulis saat skor pertama/better, bukan setiap sinkron.
+4. Login: akun yang terkunci 15 menit kini bisa login lagi setelah kunci
+   kedaluwarsa (sebelumnya status 'terkunci' tetap ditolak selamanya).
+   Hitungan gagal direset saat kunci habis.
+5. Registrasi dibuat transaksional: akun + profil sama-sama jadi atau
+   sama-sama batal, username tidak lagi nyangkut bila pembuatan profil gagal.
+6. Validasi progres: mapel TK hanya untuk tingkat TK, mapel SD hanya untuk
+   SD; parameter tingkat pada review/progres divalidasi; mapel terkuat
+   kosong bila belum ada aktivitas.
+
+SERVER LOKAL & MIGRASI
+7. scripts/migrate.js kini membaca file .env (sebelumnya DATABASE_URL dari
+   .env tidak terbaca sehingga migrate gagal mengikuti panduan).
+8. server-local.js tidak lagi melayani file titik seperti .env (berisi
+   kata sandi database) dan pemeriksaan path traversal diperketat.
+9. readBody tidak lagi memakai timeout 50 ms yang bisa memotong body
+   yang datang lambat; diganti pemeriksaan readableEnded/complete.
+
+MATERI & FRONTEND
+10. Materi TK sungguhan: berhitung, huruf, dunia, warna, tubuh, Inggris TK,
+    dan budi pekerti/agama TK kini memiliki judul, CP PAUD, poin, aktivitas,
+    dan materi per topik. Sebelumnya semua layar materi TK hanya generik.
+11. Rujukan kurikulum diseragamkan ke CP Kepka BSKAP 046/H/KR/2025
+    (Agama & Budi Pekerti: Kepka BKPDM 020/2026) di kurikulum.js.
+12. Nama global sumber resmi dirapikan menjadi SUMBER_RESMI /
+    MATERI_RESMI_DATA (alias lama tetap dipertahankan).
+13. Tombol akun di header berubah menjadi username setelah login dan
+    kembali ke "Masuk" setelah logout, tanpa perlu reload.
+14. PENTING: tombol "Masuk" kini juga dipasang di navbar baru v14 (atas,
+    kanan). Di v16 tombol hanya ada di header lama yang disembunyikan
+    v14.css, sehingga tidak terlihat di layar mana pun. Tombol navbar
+    terlihat sebelum membuat pemain, setelah bermain, dan di ponsel;
+    sesudah login tulisannya berubah menjadi username.
+
+16. SATU tombol profil: bila tombol pemain v14 (avatar+nama) tampil, tombol
+    akun kuning disembunyikan; akses akun (masuk/daftar, Ulasan Keseluruhan,
+    keluar) menjadi baris di dropdown pemain dan di menu burger ponsel.
+17. Alur daftar disederhanakan (opsi gabungan): form daftar hanya username +
+    kata sandi + kelas; nama tampilan tidak lagi ditanya (server memakai
+    username). Setelah daftar langsung masuk (auto-login) dan diarahkan
+    membuat pemain: nama panggilan terisi otomatis dari akun (tetap boleh
+    diubah), lalu pilih karakter Laki-laki/Perempuan. Karakter tetap di
+    profil pemain karena satu perangkat bisa memiliki beberapa pemain.
+18. Cek ketersediaan username hanya tampil di form DAFTAR, tidak lagi di
+    form login.
+19. Materi ke database: jalankan "npm run seed:materi" untuk memasukkan
+    seluruh materi (SD per kelas sesuai fase A/B/C + TK) ke tabel materi.
+    Aplikasi tetap berfungsi tanpa seed karena materi juga terbawa sebagai
+    salinan JS untuk mode offline. Uji hitungan: --dry-run.
+
+DOKUMENTASI
+20. README-DEPLOY.md: kunci login yang benar adalah 5 kali gagal (bukan 50),
+    dukungan Neon/Aiven/Supabase ditulis eksplisit, dan langkah deploy
+    Vercel diperjelas. Cache service worker dinaikkan ke educeria-v31.
+
+MODEL AKUN & PROFIL v17.1 (PENTING)
+21. Wajib login sebelum belajar: semua layar selain beranda memeriksa sesi.
+    Belum login -> layar Masuk/Daftar. Sudah login tetapi belum memilih
+    profil -> pemilih profil.
+22. Daftar HANYA username + kata sandi (+ ulangi kata sandi). Tingkat tidak
+    lagi ditanya di form daftar.
+23. Satu akun dapat memiliki BANYAK profil (tabel profil_siswa per baris,
+    nama unik per akun). Setiap profil berisi nama panggilan, karakter
+    (m/f), tingkat awal, dan progres SENDIRI (progres. profil_id).
+    Setelah login: pilih profil / buat profil / ubah / hapus profil.
+24. Penguncian tingkat: tingkat di atas tingkat awal profil TERKUNCI sampai
+    tingkat sebelumnya TUNTAS (semua mapel lulus semua 6 level: SD 54 level,
+    TK 42 level). Tingkat di bawah tingkat awal selalu dapat dicoba lagi.
+    Penguncian level di dalam mapel tetap seperti sebelumnya.
+25. Pengaturan akun: ganti username (wajib kata sandi saat ini) dan ganti
+    kata sandi (lama + baru + konfirmasi; sesi lain dicabut).
+26. Logout: progres aktif disinkronkan dulu, sesi dicabut di server, lalu
+    token, cache profil, dan salinan pemain lokal DIBERSIHKAN dari
+    perangkat — tampilan seperti belum login. Data profil/progres tetap
+    aman di database dan muncul lagi setelah login akun yang sama.
+27. Migrasi: jalankan "npm run migrate" sekali lagi pada database lama;
+    blok upgrade v17.1 mengubah struktur profil/progres menjadi multi-profil
+    secara aman. Akun dan profil lama tetap ada (profil lama muncul di
+    pemilih profil), dan progres lama otomatis dilekatkan ke profil pertama
+    pemilik akunnya sehingga tidak hilang.
+
+CARA MENJALANKAN (RINGKAS)
+--------------------------
+Lokal tanpa database (tampilan saja):  npm install; npm start
+  -> http://127.0.0.1:5501/  (login menampilkan pesan database belum terhubung)
+
+Dengan database sungguhan:
+  1. Salin .env.example menjadi .env, isi DATABASE_URL PostgreSQL.
+  2. npm install
+  3. npm run migrate
+  4. npm start
+  5. Di Vercel, set DATABASE_URL, PGPOOL_MAX=3, PGSSL=require, lalu deploy ulang.
+
+Detail langkah database ada di README-DEPLOY.md.

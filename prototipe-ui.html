@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipe UI Edu Ceria — untuk persetujuan tim</title>
+<style>
+  :root{--navy:#1d3a8a;--sun:#ffb81c;--ink:#1d2b64;--teal:#37e6ff;--grad:linear-gradient(135deg,#ff9d3d,#ff5ca8)}
+  *{box-sizing:border-box} body{margin:0;font-family:'Fredoka','Trebuchet MS',Verdana,sans-serif;color:var(--ink);background:#8fd0ff}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  .note{background:#fff;border-radius:18px;padding:12px 16px;margin:12px 0;box-shadow:0 4px 0 rgba(29,58,138,.2);font-size:15px;line-height:1.45}
+  .frame{border:4px solid var(--teal);border-radius:26px;box-shadow:0 0 14px var(--teal),inset 0 0 14px #37e6ff66;padding:16px;display:grid;gap:14px;background:radial-gradient(120% 90% at 50% 0,#5b3bd6,#2a1a7a 60%,#150e45);color:#fff}
+  .qbox{background:var(--grad);border-radius:20px;padding:14px 18px;font-size:26px;font-weight:600;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .qbox small{display:block;font-size:15px;font-weight:500;opacity:.95}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{display:flex;align-items:center;gap:10px;background:#ffffff22;border:3px solid #ff9d3d;border-radius:99px;padding:8px 14px 8px 8px;color:#fff;font-size:21px;min-height:54px;text-align:left;cursor:pointer;font:inherit}
+  .opt b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffd34d,#ff9d00);color:var(--navy)}
+  .hdrA,.hdrB{display:flex;align-items:center;gap:8px;background:linear-gradient(rgba(16,24,84,.92),rgba(16,24,84,.75));border-radius:99px;padding:8px 12px;color:#fff;font-weight:600}
+  .hdrA .lbl{font-size:15px;white-space:nowrap}
+  .hdrA .chip,.hdrB .chip{background:#fff;color:var(--navy);border-radius:99px;padding:8px 12px;font-size:14px;white-space:nowrap;font-weight:600}
+  .hdrA .chip.b{background:var(--sun)} .hdrA .sp,.hdrB .sp{flex:1}
+  .hdrB{justify-content:space-between}
+  .hdrB .left{display:flex;align-items:center;gap:8px}
+  .hdrB .iconbtn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:18px;cursor:pointer;border:0}
+  .hdrB .more{background:var(--sun)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.opts{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+  <div class="note"><b>Prototipe terpisah — bukan aplikasi.</b> Isinya hanya dua pilihan yang perlu disetujui tim: (A) header sekarang ditampung sebagai satu baris yang bisa digeser dengan tombol “Lainnya”, (B) header dipisah menjadi dua baris agar semua tombol terlihat tanpa scroll horizontal. Di bawahnya contoh layar kuis memakai token v11 yang sama (navy/sun, gradasi oranye–pink) supaya gayanya tidak berubah total.</div>
+
+  <h3>Header A — satu baris, tombol sekunder masuk menu “Lainnya”</h3>
+  <div class="hdrA"><span class="lbl">Edu Ceria</span><span class="sp"></span>
+    <span class="chip">👦 Demo</span><span class="chip">🎮 Game</span><span class="chip">🎵</span><span class="chip">🗣️</span>
+    <span class="chip">🎟️ Album</span><span class="chip">📒 Ulasan</span><span class="chip b">⭐ Capaianku</span>
+  </div>
+  <p class="note">Kelebihan: tetap satu baris seperti sekarang. Kekurangan: Album/Ulasan/Capaianku tersembunyi di balik menu — harus diuji apakah anak masih menemukannya.</p>
+
+  <h3>Header B — dua baris, semua tombol terlihat</h3>
+  <div class="hdrB">
+    <div class="left"><span class="lbl">Edu Ceria</span><span class="chip">👦 Demo</span></div>
+    <div class="left"><button class="iconbtn" aria-label="Game">🎮</button><button class="iconbtn" aria-label="Musik">🎵</button><button class="iconbtn" aria-label="Suara">🗣️</button>
+    <button class="iconbtn more" aria-label="Lainnya: Album, Ulasan, Capaianku">⭐</button></div>
+  </div>
+  <p class="note">Kelebihan: tidak ada yang terpotong, target sentuh 44px. Kekurangan: header lebih tinggi — konten di bawah harus diberi ruang lebih.</p>
+
+  <h3>Contoh kuis (token v11, tanpa mengubah gaya)</h3>
+  <div class="frame">
+    <div class="qbox"><small>Pilihan ganda • Level 1 — 17 + 11 × 3</small>Kerjakan perkalian dulu, baru tambah. Hasilnya?</div>
+    <div class="opts">
+      <button class="opt"><b>A</b> 49</button>
+      <button class="opt"><b>B</b> 50</button>
+      <button class="opt"><b>C</b> 51</button>
+      <button class="opt"><b>D</b> 47</button>
+    </div>
+  </div>
+  <p class="note">Catatan prototipe: tombol jawaban dibuat minimal 54px, teks soal tidak bergantung warna saja, dan fokus keyboard terlihat jelas. Belum ada animasi baru yang memengaruhi soal.</p>
+</div></body></html>

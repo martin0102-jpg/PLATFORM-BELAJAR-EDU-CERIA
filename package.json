@@ -1,0 +1,19 @@
+{
+  "name": "edu-ceria",
+  "version": "17.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server-local.js",
+    "migrate": "node scripts/migrate.js",
+    "seed:materi": "node scripts/seed-materi.js",
+    "test": "node scripts/test-api.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "pg": "^8.13.1"
+  }
+}

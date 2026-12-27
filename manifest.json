@@ -1,0 +1,21 @@
+{
+ "name": "Edu Ceria",
+ "short_name": "Edu Ceria",
+ "start_url": "index.html",
+ "display": "standalone",
+ "background_color": "#fff6d8",
+ "theme_color": "#ffb81c",
+ "lang": "id",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

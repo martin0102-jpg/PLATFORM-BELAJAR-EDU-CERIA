@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Edu Ceria – Belajar, Bermain, Tumbuh Bersama</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffb81c">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/char3d.css">
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/play.css">
+<link rel="stylesheet" href="css/ui2.css">
+<link rel="stylesheet" href="css/fix9.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/v11.css">
+<link rel="stylesheet" href="css/games.css">
+<link rel="stylesheet" href="css/v12.css">
+<link rel="stylesheet" href="css/v14.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div><div id="tint" aria-hidden="true"></div><div id="thm" aria-hidden="true"></div>
+<div class="brand" id="brand" role="img" aria-label="Logo Edu Ceria"></div>
+<div class="splash" id="splash">
+  <h1>Selamat Datang di Website Edu Ceria!</h1>
+  <p>Belajar, Bermain, Tumbuh Bersama</p>
+  <div class="bar"><i></i></div>
+</div>
+<div class="hdr"><b style="font-size:22px;color:#fff;text-shadow:0 2px 0 var(--navy)">Edu Ceria</b><span class="sp"></span><span class="chip" id="who" hidden></span><button class="chip" id="mu" data-act="mu" aria-label="Matikan musik">🔊</button><button class="chip" id="rv" hidden data-act="rev">📒 Ulasan</button><button class="chip b" id="hs" hidden data-act="cap">⭐ Capaianku</button></div>
+<main id="app"></main>
+<span class="spk" style="left:14%;top:18%">✨</span><span class="spk" style="right:14%;top:14%;animation-delay:-.6s">⭐</span><span class="spk" style="left:20%;top:62%;animation-delay:-1.1s">🌟</span><span class="spk" style="right:18%;top:58%;animation-delay:-.3s">✨</span><span class="spk" style="left:48%;top:6%;animation-delay:-1.4s">🎈</span>
+<canvas id="cf"></canvas>
+<script src="js/three.min.js"></script>
+<script src="js/char3d.js"></script>
+<script src="js/app.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/extra2.js"></script>
+<script src="js/extra3.js"></script>
+<script src="js/char3d2.js"></script>
+<script src="js/world.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/emoji.js"></script>
+<script src="js/play.js"></script>
+<script src="js/ui2.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/v11.js"></script>
+<script src="js/kurikulum.js"></script>
+<script src="js/materi-quiz.js"></script>
+<script src="js/games.js"></script>
+<script src="js/v14.js"></script>
+<script src="js/materi-resmi.js"></script>
+<script src="js/auth-sync.js"></script>
+<script>/* v12: ukur tinggi header aktual */
+(function(){
+  const upd=()=>{
+    const h=document.querySelector('.hdr');
+    if(!h) return;
+    const hh=Math.ceil(h.getBoundingClientRect().height);
+    if(hh>40) document.documentElement.style.setProperty('--h12', (hh+14)+'px');
+  };
+  window.addEventListener('load',()=>{setTimeout(upd,500); setTimeout(upd,1500)});
+  window.addEventListener('resize',upd);
+})();
+</script>
+</body>
+</html>

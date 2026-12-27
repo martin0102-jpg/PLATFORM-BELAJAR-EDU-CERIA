@@ -1,0 +1,15 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galeri Karakter Edu Ceria v15</title>
+<body style="margin:0;background:#cfe9ff;font:600 15px Fredoka,system-ui,sans-serif;color:#1a2a6c">
+<script src="js/three.min.js"></script>
+<script>/* ganti seragam TK dengan ?tk=blue (hijau adalah bawaan); bawahan SD merah dengan ?sd=red */
+const q=new URLSearchParams(location.search);window.C3_CONFIG={tk:q.get('tk')==='blue'?'blue':'green',sdBottom:q.get('sd')==='red'?'red':'gray'};</script>
+<script src="js/char3d.js"></script>
+<h2 style="margin:12px 16px 0">Galeri karakter 3D (SD merah-putih, TK hijau)</h2>
+<p style="margin:4px 16px">Ubah warna TK: tambahkan <b>?tk=blue</b> pada alamat. Bawahan SD merah: <b>?sd=red</b>.</p>
+<div id="o" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px"></div>
+<script>
+const o=document.getElementById('o');
+[['sd','m','idle'],['sd','f','idle'],['tk','m','idle'],['tk','f','idle'],['sd','m','cheer'],['sd','f','wave'],['tk','m','wave'],['tk','f','cheer'],['sd','f','think'],['tk','m','sad']].forEach(v=>{
+ const f=document.createElement('figure');f.style.cssText='margin:0;text-align:center';const i=new Image();i.src=C3.img(v[0],v[1],'',1,v[2]);i.style.width='min(44vw,260px)';f.appendChild(i);
+ const c=document.createElement('figcaption');c.textContent=(v[0]==='sd'?'SD':'TK')+' · '+(v[1]==='m'?'laki-laki':'perempuan')+' · '+v[2];f.appendChild(c);o.appendChild(f)});
+</script></html>
